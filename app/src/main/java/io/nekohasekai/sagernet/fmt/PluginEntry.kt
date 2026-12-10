@@ -34,6 +34,26 @@ enum class PluginEntry(
             downloadLink = "https://github.com/MatsuriDayo/plugins/releases?q=naive"
         )
     ),
+    Brook(
+        "brook-plugin",
+        SagerNet.application.getString(R.string.action_brook),
+        "moe.matsuri.exe.brook",
+        DownloadSource(
+            playStore = false,
+            fdroid = false,
+            downloadLink = "https://github.com/txthinking/brook/releases"
+        )
+    ),
+    OverTLS(
+        "overtls-plugin",
+        SagerNet.application.getString(R.string.action_overtls),
+        "moe.matsuri.exe.overtls",
+        DownloadSource(
+            playStore = false,
+            fdroid = false,
+            downloadLink = "https://github.com/ShadowsocksR-Live/overtls/releases"
+        )
+    ),
     Hysteria(
         "hysteria-plugin",
         SagerNet.application.getString(R.string.action_hysteria),

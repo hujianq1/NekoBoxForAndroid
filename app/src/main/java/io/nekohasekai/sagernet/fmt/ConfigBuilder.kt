@@ -556,6 +556,12 @@ fun buildConfig(
                             override_address = bean.serverAddress
                             override_port = bean.serverPort
 
+                            // Resolve a domain override_address through the DNS
+                            // module; the kernel's bare dialer (Go system resolver)
+                            // cannot resolve on Android. Server domains are forced
+                            // to dns-direct by domainListDNSDirectForce rules.
+                            domain_strategy = genDomainStrategy(true)
+
                             pastInboundTag = tag
 
                             // no chain rule and not outbound, so need to set to direct
@@ -867,6 +873,7 @@ fun buildConfig(
         for (freedom in arrayOf(TAG_DIRECT, TAG_BYPASS)) outbounds.add(Outbound().apply {
             tag = freedom
             type = "direct"
+            _hack_config_map["domain_strategy"] = genDomainStrategy(true)
         })
 
         if (DataStore.enableTLSFragment) {

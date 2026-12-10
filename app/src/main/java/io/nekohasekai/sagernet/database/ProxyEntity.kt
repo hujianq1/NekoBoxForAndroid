@@ -27,6 +27,12 @@ import io.nekohasekai.sagernet.fmt.socks.toUri
 import io.nekohasekai.sagernet.fmt.ssh.SSHBean
 import io.nekohasekai.sagernet.fmt.trojan.TrojanBean
 import io.nekohasekai.sagernet.fmt.trojan_go.TrojanGoBean
+import io.nekohasekai.sagernet.fmt.brook.BrookBean
+import io.nekohasekai.sagernet.fmt.brook.buildBrookConfig
+import io.nekohasekai.sagernet.fmt.overtls.OverTLSBean
+import io.nekohasekai.sagernet.fmt.overtls.buildOverTLSConfig
+import io.nekohasekai.sagernet.fmt.overtls.toUri
+import io.nekohasekai.sagernet.fmt.brook.toUri
 import io.nekohasekai.sagernet.fmt.trojan_go.buildTrojanGoConfig
 import io.nekohasekai.sagernet.fmt.trojan_go.toUri
 import io.nekohasekai.sagernet.fmt.tuic.TuicBean
@@ -81,6 +87,8 @@ data class ProxyEntity(
     var nekoBean: NekoBean? = null,
     var configBean: ConfigBean? = null,
     var snellBean: SnellBean? = null,
+    var brookBean: BrookBean? = null,
+    var overtlsBean: OverTLSBean? = null,
 ) : Serializable() {
 
     companion object {
@@ -103,6 +111,8 @@ data class ProxyEntity(
         const val TYPE_ANYTLS = 22
         const val TYPE_JUICITY = 23
         const val TYPE_SNELL = 24
+        const val TYPE_BROOK = 25
+        const val TYPE_OVERTLS = 26
 
         const val TYPE_CONFIG = 998
         const val TYPE_NEKO = 999
@@ -193,6 +203,8 @@ data class ProxyEntity(
             TYPE_NEKO -> nekoBean = KryoConverters.nekoDeserialize(byteArray)
             TYPE_CONFIG -> configBean = KryoConverters.configDeserialize(byteArray)
             TYPE_SNELL -> snellBean = KryoConverters.snellDeserialize(byteArray)
+            TYPE_BROOK -> brookBean = KryoConverters.brookDeserialize(byteArray)
+            TYPE_OVERTLS -> overtlsBean = KryoConverters.overtlsDeserialize(byteArray)
         }
     }
 
@@ -217,6 +229,8 @@ data class ProxyEntity(
         TYPE_NEKO -> nekoBean!!.displayType()
         TYPE_CONFIG -> configBean!!.displayType()
         TYPE_SNELL -> "Snell"
+        TYPE_BROOK -> "Brook"
+        TYPE_OVERTLS -> "OverTLS"
         else -> "Undefined type $type"
     }
 
@@ -245,6 +259,8 @@ data class ProxyEntity(
             TYPE_NEKO -> nekoBean
             TYPE_CONFIG -> configBean
             TYPE_SNELL -> snellBean
+            TYPE_BROOK -> brookBean
+            TYPE_OVERTLS -> overtlsBean
             else -> error("Undefined type $type")
         } ?: error("Null ${displayType()} profile")
     }
@@ -282,6 +298,8 @@ data class ProxyEntity(
             is JuicityBean -> toUri()
             is AnyTLSBean -> toUri()
             is SnellBean -> toUri()
+            is BrookBean -> toUri()
+            is OverTLSBean -> toUri()
             is NekoBean -> ""
             else -> toUniversalLink()
         }
@@ -334,6 +352,8 @@ data class ProxyEntity(
             TYPE_MIERU -> true
             TYPE_NAIVE -> true
             TYPE_HYSTERIA -> !hysteriaBean!!.canUseSingBox()
+            TYPE_BROOK -> true
+            TYPE_OVERTLS -> true
             TYPE_NEKO -> true
             else -> false
         }
@@ -437,6 +457,8 @@ data class ProxyEntity(
         chainBean = null
         configBean = null
         nekoBean = null
+        brookBean = null
+        overtlsBean = null
 
         when (bean) {
             is SOCKSBean -> {
@@ -524,6 +546,16 @@ data class ProxyEntity(
                 snellBean = bean
             }
 
+            is BrookBean -> {
+                type = TYPE_BROOK
+                brookBean = bean
+            }
+
+            is OverTLSBean -> {
+                type = TYPE_OVERTLS
+                overtlsBean = bean
+            }
+
             is ChainBean -> {
                 type = TYPE_CHAIN
                 chainBean = bean
@@ -566,6 +598,8 @@ data class ProxyEntity(
                 TYPE_CHAIN -> ChainSettingsActivity::class.java
                 TYPE_CONFIG -> ConfigSettingActivity::class.java
                 TYPE_SNELL -> SnellSettingsActivity::class.java
+                TYPE_BROOK -> BrookSettingsActivity::class.java
+                TYPE_OVERTLS -> OverTLSSettingsActivity::class.java
                 else -> throw IllegalArgumentException()
             }
         ).apply {

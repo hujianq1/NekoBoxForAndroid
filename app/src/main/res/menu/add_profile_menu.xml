@@ -52,6 +52,12 @@
                         android:id="@+id/action_new_mieru"
                         android:title="@string/action_mieru" />
                     <item
+                        android:id="@+id/action_new_brook"
+                        android:title="@string/action_brook" />
+                    <item
+                        android:id="@+id/action_new_overtls"
+                        android:title="@string/action_overtls" />
+                    <item
                         android:id="@+id/action_new_naive"
                         android:title="@string/action_naive" />
                     <item

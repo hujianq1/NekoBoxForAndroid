@@ -11,6 +11,8 @@ object TypeMap : HashMap<String, Int>() {
         this["vmess"] = ProxyEntity.TYPE_VMESS
         this["trojan"] = ProxyEntity.TYPE_TROJAN
         this["trojan-go"] = ProxyEntity.TYPE_TROJAN_GO
+        this["brook"] = ProxyEntity.TYPE_BROOK
+        this["overtls"] = ProxyEntity.TYPE_OVERTLS
         this["mieru"] = ProxyEntity.TYPE_MIERU
         this["naive"] = ProxyEntity.TYPE_NAIVE
         this["hysteria"] = ProxyEntity.TYPE_HYSTERIA

@@ -19,3 +19,5 @@ jniLibs/
 # submodules
 /external
 .hev-build/
+brook-release.keystore
+libcore/gomobile/

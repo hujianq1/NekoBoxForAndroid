@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="action_overtls" translatable="false">OverTLS</string>
+    <string name="overtls_url_path">Tunnel path</string>
+    <string name="overtls_domain">TLS domain (SNI)</string>
+    <string name="overtls_certificate">Root certificate (PEM)</string>
+    <string name="overtls_allow_insecure">Allow insecure TLS</string>
+    <string name="overtls_allow_insecure_sum">Skip certificate verification (for self-signed servers)</string>
     <string name="app_name" translatable="false">NekoBoxF</string>
     <string name="app_name_long" translatable="false">NekoBoxF for Android</string>
     <string name="app_desc">The universal proxy toolchain for Android, written in Kotlin.</string>
@@ -241,6 +247,7 @@
     <string name="action_vmess" translatable="false">VMess</string>
     <string name="action_trojan" translatable="false">Trojan</string>
     <string name="action_trojan_go" translatable="false">Trojan Go</string>
+    <string name="action_brook" translatable="false">Brook</string>
     <string name="action_mieru" translatable="false">Mieru</string>
     <string name="action_naive" translatable="false">Naïve</string>
     <string name="action_anytls" translatable="false">AnyTLS</string>

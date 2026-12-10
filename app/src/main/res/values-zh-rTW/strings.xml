@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="overtls_url_path">隧道路徑</string>
+    <string name="overtls_domain">TLS 域名 (SNI)</string>
+    <string name="overtls_certificate">根證書 (PEM)</string>
+    <string name="overtls_allow_insecure">允許不安全 TLS</string>
+    <string name="overtls_allow_insecure_sum">跳過憑證驗證（用於自簽名憑證伺服器）</string>
     <string name="app_desc">適用於 Android 的通用代理工具鏈，由 Kotlin 編寫。</string>
     <string name="project">計畫</string>
     <string name="github">原始碼</string>

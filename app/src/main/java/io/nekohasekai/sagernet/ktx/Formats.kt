@@ -4,7 +4,9 @@ import com.google.gson.JsonParser
 import io.nekohasekai.sagernet.fmt.AbstractBean
 import io.nekohasekai.sagernet.fmt.Serializable
 import io.nekohasekai.sagernet.fmt.http.parseHttp
+import io.nekohasekai.sagernet.fmt.brook.parseBrookLink
 import io.nekohasekai.sagernet.fmt.hysteria.parseHysteria1
+import io.nekohasekai.sagernet.fmt.overtls.parseOverTLS
 import io.nekohasekai.sagernet.fmt.hysteria.parseHysteria2
 import io.nekohasekai.sagernet.fmt.naive.parseNaive
 import io.nekohasekai.sagernet.fmt.parseUniversal
@@ -191,11 +193,16 @@ suspend fun parseProxies(text: String): List<AbstractBean> {
                 Logs.w(it)
             }
         } else if (startsWith("ssr://")) {
-            Logs.d("Try parse shadowsocksr link: $this")
             runCatching {
-                entities.add(parseShadowsocksR(this))
+                Logs.d("Try parse overtls link: $this")
+                entities.add(parseOverTLS(this))
             }.onFailure {
-                Logs.w(it)
+                Logs.d("Try parse shadowsocksr link: $this")
+                runCatching {
+                    entities.add(parseShadowsocksR(this))
+                }.onFailure {
+                    Logs.w(it)
+                }
             }
         } else if (startsWith("naive+")) {
             Logs.d("Try parse naive link: $this")
@@ -236,6 +243,13 @@ suspend fun parseProxies(text: String): List<AbstractBean> {
             Logs.d("Try parse Snell link: $this")
             runCatching {
                 entities.add(parseSnell(this))
+            }.onFailure {
+                Logs.w(it)
+            }
+        } else if (startsWith("brook://")) {
+            Logs.d("Try parse brook link: $this")
+            runCatching {
+                entities.add(parseBrookLink(this))
             }.onFailure {
                 Logs.w(it)
             }

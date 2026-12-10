@@ -87,6 +87,8 @@ import io.nekohasekai.sagernet.ktx.startFilesForResult
 import io.nekohasekai.sagernet.ktx.tryToShow
 import io.nekohasekai.sagernet.ktx.USER_AGENT
 import io.nekohasekai.sagernet.plugin.PluginManager
+import io.nekohasekai.sagernet.ui.profile.BrookSettingsActivity
+import io.nekohasekai.sagernet.ui.profile.OverTLSSettingsActivity
 import io.nekohasekai.sagernet.ui.profile.ChainSettingsActivity
 import io.nekohasekai.sagernet.ui.profile.HttpSettingsActivity
 import io.nekohasekai.sagernet.ui.profile.HysteriaSettingsActivity
@@ -659,6 +661,14 @@ class ConfigurationFragment @JvmOverloads constructor(
 
             R.id.action_new_mieru -> {
                 startActivity(Intent(requireActivity(), MieruSettingsActivity::class.java))
+            }
+
+            R.id.action_new_brook -> {
+                startActivity(Intent(requireActivity(), BrookSettingsActivity::class.java))
+            }
+
+            R.id.action_new_overtls -> {
+                startActivity(Intent(requireActivity(), OverTLSSettingsActivity::class.java))
             }
 
             R.id.action_new_naive -> {

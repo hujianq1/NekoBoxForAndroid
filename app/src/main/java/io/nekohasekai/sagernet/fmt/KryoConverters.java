@@ -13,7 +13,9 @@ import io.nekohasekai.sagernet.database.SubscriptionBean;
 import io.nekohasekai.sagernet.fmt.http.HttpBean;
 import io.nekohasekai.sagernet.fmt.hysteria.HysteriaBean;
 import io.nekohasekai.sagernet.fmt.internal.ChainBean;
+import io.nekohasekai.sagernet.fmt.brook.BrookBean;
 import io.nekohasekai.sagernet.fmt.mieru.MieruBean;
+import io.nekohasekai.sagernet.fmt.overtls.OverTLSBean;
 import io.nekohasekai.sagernet.fmt.naive.NaiveBean;
 import io.nekohasekai.sagernet.fmt.shadowsocks.ShadowsocksBean;
 import io.nekohasekai.sagernet.fmt.shadowsocksr.ShadowsocksRBean;
@@ -108,6 +110,18 @@ public class KryoConverters {
     public static TrojanGoBean trojanGoDeserialize(byte[] bytes) {
         if (JavaUtil.isEmpty(bytes)) return null;
         return deserialize(new TrojanGoBean(), bytes);
+    }
+
+    @TypeConverter
+    public static BrookBean brookDeserialize(byte[] bytes) {
+        if (JavaUtil.isEmpty(bytes)) return null;
+        return deserialize(new BrookBean(), bytes);
+    }
+
+    @TypeConverter
+    public static OverTLSBean overtlsDeserialize(byte[] bytes) {
+        if (JavaUtil.isEmpty(bytes)) return null;
+        return deserialize(new OverTLSBean(), bytes);
     }
 
     @TypeConverter

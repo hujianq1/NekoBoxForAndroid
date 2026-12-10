@@ -10,7 +10,11 @@ import io.nekohasekai.sagernet.fmt.ConfigBuildResult
 import io.nekohasekai.sagernet.fmt.buildConfig
 import io.nekohasekai.sagernet.fmt.hysteria.HysteriaBean
 import io.nekohasekai.sagernet.fmt.hysteria.buildHysteria1Config
+import io.nekohasekai.sagernet.fmt.brook.BrookBean
+import io.nekohasekai.sagernet.fmt.brook.buildBrookConfig
 import io.nekohasekai.sagernet.fmt.mieru.MieruBean
+import io.nekohasekai.sagernet.fmt.overtls.OverTLSBean
+import io.nekohasekai.sagernet.fmt.overtls.buildOverTLSConfig
 import io.nekohasekai.sagernet.fmt.mieru.buildMieruConfig
 import io.nekohasekai.sagernet.fmt.naive.NaiveBean
 import io.nekohasekai.sagernet.fmt.naive.buildNaiveConfig
@@ -73,6 +77,16 @@ abstract class BoxInstance(
                         pluginConfigs[port] = profile.type to bean.buildNaiveConfig(port)
                     }
 
+                    is BrookBean -> {
+                        initPlugin("brook-plugin")
+                        pluginConfigs[port] = profile.type to bean.buildBrookConfig(port)
+                    }
+
+                    is OverTLSBean -> {
+                        initPlugin("overtls-plugin")
+                        pluginConfigs[port] = profile.type to bean.buildOverTLSConfig(port)
+                    }
+
                     is HysteriaBean -> {
                         initPlugin("hysteria-plugin")
                         pluginConfigs[port] = profile.type to bean.buildHysteria1Config(port) {
@@ -94,6 +108,11 @@ abstract class BoxInstance(
         // TODO move, this is not box
         val cacheDir = File(SagerNet.application.cacheDir, "tmpcfg")
         cacheDir.mkdirs()
+
+        // Start sing-box (and its mapping inbounds) BEFORE the plugins.
+        // overtls pre-connects to the mapping port at startup and exits
+        // (code 1) if nothing is listening yet; brook & co connect lazily.
+        box.start()
 
         for ((chain) in config.externalIndex) {
             chain.entries.forEachIndexed { index, (port, profile) ->
@@ -171,6 +190,36 @@ abstract class BoxInstance(
                         processes.start(commands, envMap)
                     }
 
+                    bean is BrookBean -> {
+                        val configFile = File(
+                            cacheDir, "brook_" + SystemClock.elapsedRealtime() + ".conf"
+                        )
+                        configFile.parentFile?.mkdirs()
+                        configFile.writeText(config)
+                        cacheFiles.add(configFile)
+
+                        val commands = mutableListOf(
+                            initPlugin("brook-plugin").path, configFile.absolutePath
+                        )
+
+                        processes.start(commands)
+                    }
+
+                    bean is OverTLSBean -> {
+                        val configFile = File(
+                            cacheDir, "overtls_" + SystemClock.elapsedRealtime() + ".json"
+                        )
+                        configFile.parentFile?.mkdirs()
+                        configFile.writeText(config)
+                        cacheFiles.add(configFile)
+
+                        val commands = mutableListOf(
+                            initPlugin("overtls-plugin").path, "-c", configFile.absolutePath
+                        )
+
+                        processes.start(commands)
+                    }
+
                     bean is HysteriaBean -> {
                         val configFile = File(
                             cacheDir, "hysteria_" + SystemClock.elapsedRealtime() + ".json"
@@ -199,8 +248,6 @@ abstract class BoxInstance(
                 }
             }
         }
-
-        box.start()
     }
 
     @Suppress("EXPERIMENTAL_API_USAGE")

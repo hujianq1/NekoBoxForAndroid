@@ -126,6 +126,11 @@ object Key {
     const val SERVER_HEADERS = "serverHeaders"
     const val SERVER_ALLOW_INSECURE = "serverAllowInsecure"
 
+    // shadowquic
+    const val SERVER_CONGESTION_CONTROL = "serverCongestionControl"
+    const val SERVER_ZERO_RTT = "serverZeroRtt"
+    const val SERVER_OVER_STREAM = "serverOverStream"
+
     const val SERVER_AUTH_TYPE = "serverAuthType"
     const val SERVER_UPLOAD_SPEED = "serverUploadSpeed"
     const val SERVER_DOWNLOAD_SPEED = "serverDownloadSpeed"

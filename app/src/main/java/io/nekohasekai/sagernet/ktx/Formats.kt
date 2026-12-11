@@ -7,6 +7,7 @@ import io.nekohasekai.sagernet.fmt.http.parseHttp
 import io.nekohasekai.sagernet.fmt.brook.parseBrookLink
 import io.nekohasekai.sagernet.fmt.hysteria.parseHysteria1
 import io.nekohasekai.sagernet.fmt.overtls.parseOverTLS
+import io.nekohasekai.sagernet.fmt.shadowquic.parseShadowQuic
 import io.nekohasekai.sagernet.fmt.hysteria.parseHysteria2
 import io.nekohasekai.sagernet.fmt.naive.parseNaive
 import io.nekohasekai.sagernet.fmt.parseUniversal
@@ -203,6 +204,13 @@ suspend fun parseProxies(text: String): List<AbstractBean> {
                 }.onFailure {
                     Logs.w(it)
                 }
+            }
+        } else if (startsWith("shadowquic://") || startsWith("sq://")) {
+            Logs.d("Try parse shadowquic link: $this")
+            runCatching {
+                entities.add(parseShadowQuic(if (startsWith("sq://")) "shadowquic://" + substringAfter("sq://") else this))
+            }.onFailure {
+                Logs.w(it)
             }
         } else if (startsWith("naive+")) {
             Logs.d("Try parse naive link: $this")

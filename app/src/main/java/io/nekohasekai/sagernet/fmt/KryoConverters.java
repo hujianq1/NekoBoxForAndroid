@@ -16,6 +16,7 @@ import io.nekohasekai.sagernet.fmt.internal.ChainBean;
 import io.nekohasekai.sagernet.fmt.brook.BrookBean;
 import io.nekohasekai.sagernet.fmt.mieru.MieruBean;
 import io.nekohasekai.sagernet.fmt.overtls.OverTLSBean;
+import io.nekohasekai.sagernet.fmt.shadowquic.ShadowQuicBean;
 import io.nekohasekai.sagernet.fmt.naive.NaiveBean;
 import io.nekohasekai.sagernet.fmt.shadowsocks.ShadowsocksBean;
 import io.nekohasekai.sagernet.fmt.shadowsocksr.ShadowsocksRBean;
@@ -122,6 +123,12 @@ public class KryoConverters {
     public static OverTLSBean overtlsDeserialize(byte[] bytes) {
         if (JavaUtil.isEmpty(bytes)) return null;
         return deserialize(new OverTLSBean(), bytes);
+    }
+
+    @TypeConverter
+    public static ShadowQuicBean shadowquicDeserialize(byte[] bytes) {
+        if (JavaUtil.isEmpty(bytes)) return null;
+        return deserialize(new ShadowQuicBean(), bytes);
     }
 
     @TypeConverter

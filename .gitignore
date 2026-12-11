@@ -21,3 +21,5 @@ jniLibs/
 .hev-build/
 brook-release.keystore
 libcore/gomobile/
+nekobox-release-v2.keystore
+*-retired.keystore

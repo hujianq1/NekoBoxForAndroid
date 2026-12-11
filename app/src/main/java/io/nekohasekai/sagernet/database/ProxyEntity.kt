@@ -32,6 +32,8 @@ import io.nekohasekai.sagernet.fmt.brook.buildBrookConfig
 import io.nekohasekai.sagernet.fmt.overtls.OverTLSBean
 import io.nekohasekai.sagernet.fmt.overtls.buildOverTLSConfig
 import io.nekohasekai.sagernet.fmt.overtls.toUri
+import io.nekohasekai.sagernet.fmt.shadowquic.ShadowQuicBean
+import io.nekohasekai.sagernet.fmt.shadowquic.toUri
 import io.nekohasekai.sagernet.fmt.brook.toUri
 import io.nekohasekai.sagernet.fmt.trojan_go.buildTrojanGoConfig
 import io.nekohasekai.sagernet.fmt.trojan_go.toUri
@@ -89,6 +91,7 @@ data class ProxyEntity(
     var snellBean: SnellBean? = null,
     var brookBean: BrookBean? = null,
     var overtlsBean: OverTLSBean? = null,
+    var shadowquicBean: ShadowQuicBean? = null,
 ) : Serializable() {
 
     companion object {
@@ -113,6 +116,7 @@ data class ProxyEntity(
         const val TYPE_SNELL = 24
         const val TYPE_BROOK = 25
         const val TYPE_OVERTLS = 26
+        const val TYPE_SHADOWQUIC = 27
 
         const val TYPE_CONFIG = 998
         const val TYPE_NEKO = 999
@@ -205,6 +209,7 @@ data class ProxyEntity(
             TYPE_SNELL -> snellBean = KryoConverters.snellDeserialize(byteArray)
             TYPE_BROOK -> brookBean = KryoConverters.brookDeserialize(byteArray)
             TYPE_OVERTLS -> overtlsBean = KryoConverters.overtlsDeserialize(byteArray)
+            TYPE_SHADOWQUIC -> shadowquicBean = KryoConverters.shadowquicDeserialize(byteArray)
         }
     }
 
@@ -231,6 +236,7 @@ data class ProxyEntity(
         TYPE_SNELL -> "Snell"
         TYPE_BROOK -> "Brook"
         TYPE_OVERTLS -> "OverTLS"
+        TYPE_SHADOWQUIC -> "ShadowQUIC"
         else -> "Undefined type $type"
     }
 
@@ -261,6 +267,7 @@ data class ProxyEntity(
             TYPE_SNELL -> snellBean
             TYPE_BROOK -> brookBean
             TYPE_OVERTLS -> overtlsBean
+            TYPE_SHADOWQUIC -> shadowquicBean
             else -> error("Undefined type $type")
         } ?: error("Null ${displayType()} profile")
     }
@@ -300,6 +307,7 @@ data class ProxyEntity(
             is SnellBean -> toUri()
             is BrookBean -> toUri()
             is OverTLSBean -> toUri()
+            is ShadowQuicBean -> toUri()
             is NekoBean -> ""
             else -> toUniversalLink()
         }
@@ -354,6 +362,7 @@ data class ProxyEntity(
             TYPE_HYSTERIA -> !hysteriaBean!!.canUseSingBox()
             TYPE_BROOK -> true
             TYPE_OVERTLS -> true
+            TYPE_SHADOWQUIC -> true
             TYPE_NEKO -> true
             else -> false
         }
@@ -459,6 +468,7 @@ data class ProxyEntity(
         nekoBean = null
         brookBean = null
         overtlsBean = null
+        shadowquicBean = null
 
         when (bean) {
             is SOCKSBean -> {
@@ -556,6 +566,11 @@ data class ProxyEntity(
                 overtlsBean = bean
             }
 
+            is ShadowQuicBean -> {
+                type = TYPE_SHADOWQUIC
+                shadowquicBean = bean
+            }
+
             is ChainBean -> {
                 type = TYPE_CHAIN
                 chainBean = bean
@@ -600,6 +615,7 @@ data class ProxyEntity(
                 TYPE_SNELL -> SnellSettingsActivity::class.java
                 TYPE_BROOK -> BrookSettingsActivity::class.java
                 TYPE_OVERTLS -> OverTLSSettingsActivity::class.java
+            TYPE_SHADOWQUIC -> ShadowQuicSettingsActivity::class.java
                 else -> throw IllegalArgumentException()
             }
         ).apply {

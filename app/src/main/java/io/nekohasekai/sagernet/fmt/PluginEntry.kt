@@ -54,6 +54,16 @@ enum class PluginEntry(
             downloadLink = "https://github.com/ShadowsocksR-Live/overtls/releases"
         )
     ),
+    ShadowQuic(
+        "shadowquic-plugin",
+        SagerNet.application.getString(R.string.action_shadowquic),
+        "moe.matsuri.exe.shadowquic",
+        DownloadSource(
+            playStore = false,
+            fdroid = false,
+            downloadLink = "https://github.com/spongebob888/shadowquic/releases"
+        )
+    ),
     Hysteria(
         "hysteria-plugin",
         SagerNet.application.getString(R.string.action_hysteria),

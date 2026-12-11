@@ -246,6 +246,11 @@ object DataStore : OnPreferenceDataStoreChangeListener {
     var serverHeaders by profileCacheStore.string(Key.SERVER_HEADERS)
     var serverAllowInsecure by profileCacheStore.boolean(Key.SERVER_ALLOW_INSECURE)
 
+    // shadowquic
+    var serverCongestionControl by profileCacheStore.string(Key.SERVER_CONGESTION_CONTROL)
+    var serverZeroRtt by profileCacheStore.boolean(Key.SERVER_ZERO_RTT)
+    var serverOverStream by profileCacheStore.boolean(Key.SERVER_OVER_STREAM)
+
     var serverAuthType by profileCacheStore.stringToInt(Key.SERVER_AUTH_TYPE)
     var serverUploadSpeed by profileCacheStore.stringToInt(Key.SERVER_UPLOAD_SPEED)
     var serverDownloadSpeed by profileCacheStore.stringToInt(Key.SERVER_DOWNLOAD_SPEED)

@@ -15,6 +15,8 @@ import io.nekohasekai.sagernet.fmt.brook.buildBrookConfig
 import io.nekohasekai.sagernet.fmt.mieru.MieruBean
 import io.nekohasekai.sagernet.fmt.overtls.OverTLSBean
 import io.nekohasekai.sagernet.fmt.overtls.buildOverTLSConfig
+import io.nekohasekai.sagernet.fmt.shadowquic.ShadowQuicBean
+import io.nekohasekai.sagernet.fmt.shadowquic.buildShadowQuicConfig
 import io.nekohasekai.sagernet.fmt.mieru.buildMieruConfig
 import io.nekohasekai.sagernet.fmt.naive.NaiveBean
 import io.nekohasekai.sagernet.fmt.naive.buildNaiveConfig
@@ -85,6 +87,11 @@ abstract class BoxInstance(
                     is OverTLSBean -> {
                         initPlugin("overtls-plugin")
                         pluginConfigs[port] = profile.type to bean.buildOverTLSConfig(port)
+                    }
+
+                    is ShadowQuicBean -> {
+                        initPlugin("shadowquic-plugin")
+                        pluginConfigs[port] = profile.type to bean.buildShadowQuicConfig(port)
                     }
 
                     is HysteriaBean -> {
@@ -215,6 +222,21 @@ abstract class BoxInstance(
 
                         val commands = mutableListOf(
                             initPlugin("overtls-plugin").path, "-c", configFile.absolutePath
+                        )
+
+                        processes.start(commands)
+                    }
+
+                    bean is ShadowQuicBean -> {
+                        val configFile = File(
+                            cacheDir, "shadowquic_" + SystemClock.elapsedRealtime() + ".yaml"
+                        )
+                        configFile.parentFile?.mkdirs()
+                        configFile.writeText(config)
+                        cacheFiles.add(configFile)
+
+                        val commands = mutableListOf(
+                            initPlugin("shadowquic-plugin").path, "-c", configFile.absolutePath
                         )
 
                         processes.start(commands)

@@ -89,6 +89,7 @@ import io.nekohasekai.sagernet.ktx.USER_AGENT
 import io.nekohasekai.sagernet.plugin.PluginManager
 import io.nekohasekai.sagernet.ui.profile.BrookSettingsActivity
 import io.nekohasekai.sagernet.ui.profile.OverTLSSettingsActivity
+import io.nekohasekai.sagernet.ui.profile.ShadowQuicSettingsActivity
 import io.nekohasekai.sagernet.ui.profile.ChainSettingsActivity
 import io.nekohasekai.sagernet.ui.profile.HttpSettingsActivity
 import io.nekohasekai.sagernet.ui.profile.HysteriaSettingsActivity
@@ -669,6 +670,10 @@ class ConfigurationFragment @JvmOverloads constructor(
 
             R.id.action_new_overtls -> {
                 startActivity(Intent(requireActivity(), OverTLSSettingsActivity::class.java))
+            }
+
+            R.id.action_new_shadowquic -> {
+                startActivity(Intent(requireActivity(), ShadowQuicSettingsActivity::class.java))
             }
 
             R.id.action_new_naive -> {

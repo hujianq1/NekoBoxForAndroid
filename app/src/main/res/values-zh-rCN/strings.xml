@@ -5,6 +5,12 @@
     <string name="overtls_certificate">根证书 (PEM)</string>
     <string name="overtls_allow_insecure">允许不安全 TLS</string>
     <string name="overtls_allow_insecure_sum">跳过证书验证（用于自签名证书服务器）</string>
+    <string name="shadowquic_sni">JLS SNI / 伪装域名</string>
+    <string name="shadowquic_congestion_control">拥塞控制 (bbr / cubic / new-reno)</string>
+    <string name="shadowquic_zero_rtt">启用 0-RTT</string>
+    <string name="shadowquic_zero_rtt_sum">QUIC 零往返握手（重连更快）</string>
+    <string name="shadowquic_over_stream">UDP over stream</string>
+    <string name="shadowquic_over_stream_sum">UDP 走 QUIC 流传输（默认走数据报，游戏/HTTP3 建议关闭）</string>
     <string name="app_desc">适用于 Android 之通用代理工具, 使用 Kotlin 编写。</string>
     <string name="project">项目</string>
     <string name="github">源代码</string>

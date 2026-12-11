@@ -58,6 +58,9 @@
                         android:id="@+id/action_new_overtls"
                         android:title="@string/action_overtls" />
                     <item
+                        android:id="@+id/action_new_shadowquic"
+                        android:title="@string/action_shadowquic" />
+                    <item
                         android:id="@+id/action_new_naive"
                         android:title="@string/action_naive" />
                     <item

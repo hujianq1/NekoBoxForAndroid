@@ -1,11 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="action_overtls" translatable="false">OverTLS</string>
+    <string name="action_shadowquic" translatable="false">ShadowQUIC</string>
     <string name="overtls_url_path">Tunnel path</string>
     <string name="overtls_domain">TLS domain (SNI)</string>
     <string name="overtls_certificate">Root certificate (PEM)</string>
     <string name="overtls_allow_insecure">Allow insecure TLS</string>
     <string name="overtls_allow_insecure_sum">Skip certificate verification (for self-signed servers)</string>
+    <string name="shadowquic_sni">JLS SNI / camouflage domain</string>
+    <string name="shadowquic_congestion_control">Congestion control (bbr / cubic / new-reno)</string>
+    <string name="shadowquic_zero_rtt">Enable 0-RTT</string>
+    <string name="shadowquic_zero_rtt_sum">QUIC zero round-trip handshake (faster reconnect)</string>
+    <string name="shadowquic_over_stream">UDP over stream</string>
+    <string name="shadowquic_over_stream_sum">Send UDP over QUIC streams instead of datagrams</string>
     <string name="app_name" translatable="false">NekoBoxF</string>
     <string name="app_name_long" translatable="false">NekoBoxF for Android</string>
     <string name="app_desc">The universal proxy toolchain for Android, written in Kotlin.</string>

@@ -73,6 +73,7 @@ object PluginManager {
         return when (pluginId) {
             "brook-plugin" -> soIfExist("libbrook.so")
             "overtls-plugin" -> soIfExist("libovertls.so")
+            "shadowquic-plugin" -> soIfExist("libshadowquic.so")
             "hysteria-plugin" -> soIfExist("libhysteria.so")
             "hysteria2-plugin" -> soIfExist("libhysteria2.so")
             else -> null

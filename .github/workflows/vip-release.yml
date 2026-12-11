@@ -92,7 +92,11 @@ jobs:
           key: gradle-oss-${{ hashFiles('**/*.gradle.kts') }}
 
       - name: Install NDK 25.0.8775105
-        run: "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager --install \"ndk;25.0.8775105\" > /dev/null"
+        run: |
+          ls "$ANDROID_HOME/ndk" 2>/dev/null || echo "(ndk 目录为空)"
+          "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --install "ndk;25.0.8775105" 2>&1 | tail -3
+          ls "$ANDROID_HOME/ndk"
+          cat "$ANDROID_HOME/ndk/25.0.8775105/source.properties" 2>/dev/null | head -3
 
       - name: Gradle Build
         env:
@@ -105,7 +109,7 @@ jobs:
             KEYSTORE_PASS="${{ secrets.KEYSTORE_PASS }}" \
             ALIAS_NAME="${{ secrets.ALIAS_NAME }}" \
             ALIAS_PASS="${{ secrets.ALIAS_PASS }}" \
-            ./gradlew app:assembleOssRelease
+            ./gradlew app:assembleOssRelease --stacktrace
           APK=$(find app/build/outputs/apk -name '*arm64-v8a*.apk')
           APK=$(dirname $APK)
           echo "APK=$APK" >> $GITHUB_ENV

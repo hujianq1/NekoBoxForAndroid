@@ -91,6 +91,9 @@ jobs:
           path: ~/.gradle
           key: gradle-oss-${{ hashFiles('**/*.gradle.kts') }}
 
+      - name: Install NDK 25.0.8775105
+        run: "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager --install \"ndk;25.0.8775105\" > /dev/null"
+
       - name: Gradle Build
         env:
           BUILD_PLUGIN: none

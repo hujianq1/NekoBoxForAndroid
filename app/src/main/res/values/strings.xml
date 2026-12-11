@@ -13,7 +13,7 @@
     <string name="shadowquic_zero_rtt_sum">QUIC zero round-trip handshake (faster reconnect)</string>
     <string name="shadowquic_over_stream">UDP over stream</string>
     <string name="shadowquic_over_stream_sum">Send UDP over QUIC streams instead of datagrams</string>
-    <string name="app_name" translatable="false">NekoBoxF</string>
+    <string name="app_name" translatable="false">NekoBoxForAndroid VIP定制版</string>
     <string name="app_name_long" translatable="false">NekoBoxF for Android</string>
     <string name="app_desc">The universal proxy toolchain for Android, written in Kotlin.</string>
     <string name="project">Project</string>

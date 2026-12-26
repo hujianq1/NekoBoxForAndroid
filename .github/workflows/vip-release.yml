@@ -55,11 +55,21 @@ jobs:
       - name: Libcore Status
         run: git ls-files libcore | xargs cat | sha1sum > libcore_status
       - name: LibCore Cache
+        id: cache
         uses: actions/cache@v5
         with:
           path: |
             app/libs/libcore.aar
           key: ${{ hashFiles('.github/workflows/*', 'golang_status', 'libcore_status') }}
+
+      - name: Install Golang (cache miss)
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/setup-go@v6
+        with:
+          go-version: 1.24.x
+      - name: Native Build (cache miss)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: ./run lib core
 
       - name: HevTun Status
         run: |

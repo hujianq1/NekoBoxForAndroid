@@ -144,10 +144,16 @@ jobs:
           path: artifacts
 
       - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          wget -O ghr.tar.gz https://github.com/tcnksm/ghr/releases/download/v0.13.0/ghr_v0.13.0_linux_amd64.tar.gz
-          tar -xvf ghr.tar.gz
-          mv ghr*linux_amd64/ghr .
           mkdir apks
           find artifacts -name "*.apk" -exec cp {} apks \;
-          ./ghr -delete -t "${{ github.token }}" -n "${{ github.event.inputs.tag }}" "${{ github.event.inputs.tag }}" apks
+          ls -la apks
+          TAG="${{ github.event.inputs.tag }}"
+          gh release view "$TAG" >/dev/null 2>&1 && gh release delete "$TAG" --yes --cleanup-tag || true
+          gh release create "$TAG" apks/*.apk \
+            --target "$GITHUB_SHA" \
+            --title "NekoBoxForAndroid VIP定制版 $TAG" \
+            --notes "VIP 定制版（新 v2 签名，需卸载旧版安装）。精简 8 协议：Juicity / NaiveProxy / Mieru / AnyTLS / TUIC / OverTLS / Brook / ShadowQUIC，二进制内置开箱即用。" \
+            --latest

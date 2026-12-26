@@ -35,7 +35,7 @@ jobs:
         if: steps.cache.outputs.cache-hit != 'true'
         uses: actions/setup-go@v6
         with:
-          go-version: ^1.24
+          go-version: 1.24.x
       - name: Native Build
         if: steps.cache.outputs.cache-hit != 'true'
         run: ./run lib core
@@ -79,6 +79,11 @@ jobs:
         with:
           path: ~/.gradle
           key: gradle-oss-${{ hashFiles('**/*.gradle.kts') }}-ci
+      - name: Install NDK 25.0.8775105
+        run: |
+          "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --install "ndk;25.0.8775105" 2>&1 | tail -3
+          ls "$ANDROID_HOME/ndk"
+
       - name: Gradle Build
         env:
           BUILD_PLUGIN: none
